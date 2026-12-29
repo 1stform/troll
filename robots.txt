@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://projects.1stform.ca/troll/sitemap.xml
