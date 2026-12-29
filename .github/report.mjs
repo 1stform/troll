@@ -6,7 +6,8 @@
 import { readFile, writeFile } from 'node:fs/promises'
 
 const file = process.argv[2] || 'src/data/report.json'
-const zone = 'America/Vancouver'
+// BC stays on UTC-7 all year. A fixed zone avoids computers whose time zone list still has the old winter time.
+const zone = 'Etc/GMT+7'
 const day = (date) => date.toLocaleDateString('en-CA', { timeZone: zone })
 
 async function get(url) {

@@ -4,26 +4,22 @@ on:
   schedule:
     # Hourly from 6 am to 5 pm Pacific, November to April
     - cron: '20 13-23 * 11,12,1-4 *'
-    - cron: '20 0,1 * 11,12,1-4 *'
+    - cron: '20 0 * 11,12,1-4 *'
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
 concurrency: snow-report
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: node .github/report.mjs data/report.json
       - name: Save and publish when something changed
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git diff --quiet -- data/report.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -qm 'Update the snow report' -- data/report.json
           git push -q
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
